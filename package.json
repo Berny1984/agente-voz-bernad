@@ -1,0 +1,21 @@
+{
+  "name": "agente-voz-bernad",
+  "version": "1.0.0",
+  "description": "Asistente de voz para Javi - Gmail, Calendar, Tasks",
+  "main": "api/voice.js",
+  "scripts": {
+    "dev": "node api/voice.js",
+    "start": "node api/voice.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.24.0",
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "googleapis": "^118.0.0",
+    "google-auth-library": "^9.0.0"
+  },
+  "engines": {
+    "node": "18.x"
+  }
+}

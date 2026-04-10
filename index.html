@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎤 Asistente de Voz - Bernad</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .container {
+      background: white;
+      border-radius: 20px;
+      padding: 40px 30px;
+      max-width: 500px;
+      width: 100%;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .logo {
+      font-size: 48px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: 28px;
+      color: #333;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: #666;
+      font-size: 14px;
+    }
+
+    .voice-button {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border: none;
+      color: white;
+      font-size: 60px;
+      cursor: pointer;
+      margin: 0 auto 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+      box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+    }
+
+    .voice-button:active {
+      transform: scale(0.95);
+      box-shadow: 0 5px 15px rgba(102, 126, 234, 0.6);
+    }
+
+    .voice-button.listening {
+      animation: pulse 0.6s ease-in-out infinite;
+      background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    }
+
+    @keyframes pulse {
+      0% {
+        box-shadow: 0 0 0 0 rgba(245, 87, 108, 0.7);
+      }
+      70% {
+        box-shadow: 0 0 0 30px rgba(245, 87, 108, 0);
+      }
+      100% {
+        box-shadow: 0 0 0 0 rgba(245, 87, 108, 0);
+      }
+    }
+
+    .status {
+      text-align: center;
+      margin-bottom: 30px;
+      min-height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .status.recording {
+      color: #f5576c;
+      font-weight: 600;
+    }
+
+    .status.processing {
+      color: #667eea;
+      font-weight: 600;
+    }
+
+    .status.success {
+      color: #48bb78;
+      font-weight: 600;
+    }
+
+    .transcript {
+      background: #f7f7f7;
+      border-radius: 12px;
+      padding: 15px;
+      margin-bottom: 20px;
+      min-height: 40px;
+      font-size: 14px;
+      color: #333;
+      line-height: 1.5;
+    }
+
+    .response {
+      background: #edf2f7;
+      border-left: 4px solid #667eea;
+      border-radius: 8px;
+      padding: 15px;
+      margin-bottom: 20px;
+      min-height: 40px;
+      font-size: 14px;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    .controls {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .btn {
+      flex: 1;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-weight: 600;
+    }
+
+    .btn-clear {
+      background: #e2e8f0;
+      color: #333;
+    }
+
+    .btn-clear:active {
+      background: #cbd5e0;
+    }
+
+    .btn-speak {
+      background: #48bb78;
+      color: white;
+    }
+
+    .btn-speak:active {
+      background: #38a169;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      color: #999;
+      margin-top: 30px;
+    }
+
+    .info {
+      background: #fef5e7;
+      border-radius: 8px;
+      padding: 12px;
+      font-size: 12px;
+      color: #7d6608;
+      margin-top: 20px;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 30px 20px;
+      }
+
+      h1 {
+        font-size: 24px;
+      }
+
+      .voice-button {
+        width: 120px;
+        height: 120px;
+        font-size: 50px;
+        margin-bottom: 25px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="logo">🎤</div>
+      <h1>Asistente Javi</h1>
+      <p class="subtitle">Comandos por voz</p>
+    </div>
+
+    <button class="voice-button" id="voiceBtn">🎤</button>
+
+    <div class="status" id="status"></div>
+
+    <div class="transcript" id="transcript" style="display: none;"></div>
+
+    <div class="response" id="response" style="display: none;"></div>
+
+    <div class="controls">
+      <button class="btn btn-clear" id="clearBtn">Limpiar</button>
+      <button class="btn btn-speak" id="speakBtn" style="display: none;">🔊 Leer</button>
+    </div>
+
+    <div class="info">
+      💡 <strong>Ejemplos:</strong><br>
+      • "Envía correo a Fulanito que el pedido está en camino"<br>
+      • "Avísame mañana a las 9 del cumple de mi madre"<br>
+      • "Léeme los últimos correos"
+    </div>
+
+    <div class="footer">
+      Conectado • Powered by Claude
+    </div>
+  </div>
+
+  <script>
+    // Web Speech API
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    const recognition = new SpeechRecognition();
+    recognition.lang = 'es-ES';
+    recognition.interimResults = true;
+
+    const voiceBtn = document.getElementById('voiceBtn');
+    const status = document.getElementById('status');
+    const transcript = document.getElementById('transcript');
+    const response = document.getElementById('response');
+    const clearBtn = document.getElementById('clearBtn');
+    const speakBtn = document.getElementById('speakBtn');
+
+    let currentText = '';
+    let currentResponse = '';
+
+    // Botón principal de voz
+    voiceBtn.addEventListener('click', () => {
+      recognition.start();
+      voiceBtn.classList.add('listening');
+      status.textContent = '🎤 Escuchando...';
+      status.className = 'status recording';
+    });
+
+    recognition.onresult = (event) => {
+      let interim = '';
+      for (let i = event.resultIndex; i < event.results.length; i++) {
+        const transcriptSegment = event.results[i][0].transcript;
+        if (event.results[i].isFinal) {
+          currentText = transcriptSegment;
+        } else {
+          interim += transcriptSegment;
+        }
+      }
+
+      if (currentText || interim) {
+        transcript.style.display = 'block';
+        transcript.textContent = currentText || interim;
+      }
+    };
+
+    recognition.onend = async () => {
+      voiceBtn.classList.remove('listening');
+
+      if (currentText) {
+        status.textContent = '⏳ Procesando...';
+        status.className = 'status processing';
+
+        try {
+          const res = await fetch('/api/voice-command', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ text: currentText }),
+          });
+
+          const data = await res.json();
+          currentResponse = data.response;
+
+          response.style.display = 'block';
+          response.textContent = data.response;
+
+          status.textContent = '✅ Listo';
+          status.className = 'status success';
+          speakBtn.style.display = 'block';
+
+          // Auto-lectura en voz
+          speakResponse(data.response);
+        } catch (error) {
+          status.textContent = '❌ Error: ' + error.message;
+          status.className = 'status';
+        }
+      } else {
+        status.textContent = '❌ No escuché nada';
+      }
+    };
+
+    recognition.onerror = (event) => {
+      status.textContent = '❌ Error: ' + event.error;
+      voiceBtn.classList.remove('listening');
+    };
+
+    // Limpiar
+    clearBtn.addEventListener('click', () => {
+      currentText = '';
+      currentResponse = '';
+      transcript.style.display = 'none';
+      response.style.display = 'none';
+      speakBtn.style.display = 'none';
+      status.textContent = '';
+      status.className = 'status';
+      speechSynthesis.cancel();
+    });
+
+    // Botón de lectura
+    speakBtn.addEventListener('click', () => {
+      speechSynthesis.cancel();
+      speakResponse(currentResponse);
+    });
+
+    // Función para leer en voz
+    function speakResponse(text) {
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'es-ES';
+      utterance.rate = 0.9;
+      speechSynthesis.speak(utterance);
+    }
+
+    // Leer respuesta automáticamente
+    function speakResponse(text) {
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'es-ES';
+      utterance.rate = 0.9;
+      speechSynthesis.speak(utterance);
+    }
+  </script>
+</body>
+</html>

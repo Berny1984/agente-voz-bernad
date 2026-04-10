@@ -1,0 +1,14 @@
+{
+  "version": 2,
+  "buildCommand": "npm install",
+  "env": {
+    "ANTHROPIC_API_KEY": "@anthropic_api_key",
+    "GOOGLE_CREDENTIALS": "@google_credentials"
+  },
+  "functions": {
+    "api/voice.js": {
+      "memory": 1024,
+      "maxDuration": 30
+    }
+  }
+}
