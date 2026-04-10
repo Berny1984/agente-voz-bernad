@@ -18,10 +18,11 @@ Asistente personal por voz para Javi - envía correos, agenda eventos, crea reco
 ### **PASO 1: Crear el repo en GitHub**
 
 1. Ve a https://github.com/new
-2. **Repository name**: `agente-voz-bernad`
-3. **Description**: `Asistente de voz para Javi`
-4. **Public** (para que Vercel pueda acceder)
-5. **Crear repo**
+2. 
+3. **Repository name**: `agente-voz-bernad`
+4. **Description**: `Asistente de voz para Javi`
+5. **Public** (para que Vercel pueda acceder)
+6. **Crear repo**
 
 ### **PASO 2: Subir el código**
 
